@@ -1,0 +1,30 @@
+table Flags
+
+	measure 'Default rate by flag count' = SUM(Flags[Rate pct]) / 100
+		formatString: 0.0%
+
+	column Flags
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Flags
+
+	column Borrowers
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Borrowers
+
+	column 'Rate pct'
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: Rate pct
+
+	partition Flags = m
+		mode: import
+		source =
+				let
+					Source = #table(type table [#"Flags" = Int64.Type, #"Borrowers" = Int64.Type, #"Rate pct" = Number.Type], {{0, 71255, 2.4}, {1, 33794, 8.6}, {2, 36779, 8.0}, {3, 6450, 24.5}, {4, 1580, 48.9}, {5, 142, 66.2}})
+				in
+					Source

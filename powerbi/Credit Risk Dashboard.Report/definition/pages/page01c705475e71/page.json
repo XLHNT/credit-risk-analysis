@@ -1,0 +1,8 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/1.4.0/schema.json",
+  "name": "page01c705475e71",
+  "displayName": "Credit risk",
+  "displayOption": "FitToPage",
+  "height": 600,
+  "width": 1500
+}

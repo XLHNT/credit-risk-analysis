@@ -1,0 +1,26 @@
+table AUC
+
+	measure 'AUC score' = SUM(AUC[Score])
+		formatString: 0.000
+
+	measure 'AUC of utilisation' = CALCULATE(SUM(AUC[Score]), AUC[Variable] = "Utilisation")
+		formatString: 0.000
+
+	column Variable
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Variable
+
+	column Score
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: Score
+
+	partition AUC = m
+		mode: import
+		source =
+				let
+					Source = #table(type table [#"Variable" = Text.Type, #"Score" = Number.Type], {{"Utilisation", 0.778}, {"Payment score", 0.777}, {"Flag count", 0.705}, {"Age (younger = riskier)", 0.635}, {"Income (lower = riskier)", 0.576}})
+				in
+					Source

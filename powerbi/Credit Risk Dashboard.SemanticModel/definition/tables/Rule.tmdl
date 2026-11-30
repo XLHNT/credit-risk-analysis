@@ -1,0 +1,54 @@
+table Rule
+
+	measure 'Recall of 3+ flag rule' = CALCULATE(SUM(Rule[Recall %]), Rule[Min flags] = 3) / 100
+		formatString: 0.0%
+
+	column 'Min flags'
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Min flags
+
+	column Flagged
+		dataType: int64
+		formatString: #,0
+		summarizeBy: none
+		sourceColumn: Flagged
+
+	column 'Recall %'
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: Recall %
+
+	column 'Precision %'
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: Precision %
+
+	column 'False alarm %'
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: False alarm %
+
+	column 'Accuracy %'
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: Accuracy %
+
+	column 'Flag nobody: accuracy %'
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: Flag nobody: accuracy %
+
+	partition Rule = m
+		mode: import
+		source =
+				let
+					Source = #table(type table [#"Min flags" = Int64.Type, #"Flagged" = Int64.Type, #"Recall %" = Number.Type, #"Precision %" = Number.Type, #"False alarm %" = Number.Type, #"Accuracy %" = Number.Type, #"Flag nobody: accuracy %" = Number.Type], {{1, 78745, 82.7, 10.5, 50.3, 51.9, 93.3}, {2, 44951, 53.7, 12.0, 28.3, 70.5, 93.3}, {3, 8172, 24.4, 29.9, 4.1, 91.1, 93.3}})
+				in
+					Source

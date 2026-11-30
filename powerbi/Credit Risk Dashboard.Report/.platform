@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Credit Risk Dashboard"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "38a78b87-1d20-4c64-8cc6-1b88e7c6f54f"
+  }
+}

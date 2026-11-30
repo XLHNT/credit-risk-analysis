@@ -1,6 +1,7 @@
 # Credit Risk Analysis
 
 ![SQL](https://img.shields.io/badge/SQL-T--SQL%20%7C%20DuckDB-blue)
+![Power BI](https://img.shields.io/badge/Power%20BI-Dashboard-yellow)
 ![Python](https://img.shields.io/badge/Python-reproducible-yellow)
 ![Domain](https://img.shields.io/badge/Domain-Consumer%20Lending-orange)
 
@@ -9,6 +10,10 @@ I wanted to know which borrowers end up seriously delinquent within two years, a
 **Data:** [Kaggle "Give Me Some Credit"](https://www.kaggle.com/c/GiveMeSomeCredit/data), `cs-training.csv`: 150,000 anonymised US borrowers, 10 predictors, target `SeriousDlqin2yrs` (90+ days late within 2 years). Baseline default rate: **6.68%** (10,026 borrowers).
 
 **Tools:** SQL Server (T-SQL) for the analysis in [`sql/`](sql/); DuckDB + Python in [`analysis/verify_findings.py`](analysis/verify_findings.py), which recomputes every number on this page from the raw CSV.
+
+![Power BI dashboard](powerbi/dashboard.png)
+
+**Power BI:** open [`powerbi/Credit Risk Dashboard.pbip`](powerbi/Credit%20Risk%20Dashboard.pbip) in Power BI Desktop and click **Refresh**. The numbers are embedded in the file, so it needs no data download or connection.
 
 ---
 
