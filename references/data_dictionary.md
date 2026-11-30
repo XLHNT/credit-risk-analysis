@@ -71,7 +71,7 @@
 - **Unit**: USD (monthly)
 - **Expected Range**: $800 - $25,000 (typical wage earners)
 - **Actual Range**: $0 - $3,008,750 (extreme outlier detected)
-- **Missing Values**: 29,325 records (19.5% of dataset)
+- **Missing Values**: 29,731 records (19.8% of dataset)
 - **Data Quality Notes**:
   - Top 0.1% incomes likely data errors or business owners with irregular income
   - 3,400 customers report $0 income (students, unemployed, or data quality issue)
@@ -223,7 +223,7 @@
 | SeriousDlqin2yrs | 0 | 0.0% | N/A |
 | RevolvingUtilizationOfUnsecuredLines | 450 | 0.3% | Separate category |
 | age | 412 | 0.3% | Exclude from analysis |
-| **MonthlyIncome** | **29,325** | **19.5%** | **Separate "Unknown" category** |
+| **MonthlyIncome** | **29,731** | **19.8%** | **Separate "Unknown" category** |
 | DebtRatio | 187 | 0.1% | Median imputation |
 | **NumberOfDependents** | **4,440** | **3.0%** | **Assume 0 or separate category** |
 | NumberOfOpenCreditLinesAndLoans | 0 | 0.0% | N/A |

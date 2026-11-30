@@ -25,7 +25,7 @@ This document catalogs all 18 SQL queries in this analysis, organized by busines
 
 **Key Metrics**:
 - Missing value counts and percentages for all 11 columns
-- Identifies critical gap: 19.5% missing income data
+- Identifies critical gap: 19.8% missing income data
 - Validates that missing income correlates with 14.2% default rate
 
 **Technical Highlights**:
@@ -209,7 +209,7 @@ END AS utilization_category
 ) AS total_risk_indicators
 ```
 
-**Key Finding**: **3+ indicators = 78.5% default rate, captures 89% of defaulters**
+**Key Finding**: **3+ indicators = 29.9% default rate (4.5x baseline) on 5.4% of borrowers, catching 24.4% of defaulters**
 
 ---
 
