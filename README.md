@@ -70,6 +70,22 @@ Income verification should be required at approval.
 ### 5. Thin files are the riskiest; many credit lines are not
 Borrowers with **0 open credit lines default at 25.6%**, and 1–3 lines at 9.3%. From 4 lines upwards the rate settles near baseline (5.5–6.4%), so "too many lines" should not be an automatic decline reason.
 
+### 6. Where to set the approval cut-off
+A lender has to decide how many applicants to approve, not just who is risky. I combined the two strongest drivers into one score (the average percentile rank of utilisation and the late-payment score) and tested cut-offs on half the data that played no part in choosing them ([`analysis/credit_policy.py`](analysis/credit_policy.py), [output](results/credit_policy_output.txt)).
+
+- **The combined score ranks risk better than the flag count:** AUC **0.844** against 0.705 on the test half.
+- **At the same approval rate as the 3+ flag rule (94.8%)**, the score approves **555 fewer bad loans** out of 74,855 applicants: a bad rate of 4.55% against 5.33%. It swaps out 2,205 approvals and brings in 2,242 better ones.
+- **Approval rate vs bad rate:**
+
+| Approve | Bad rate among approved | Bad loans turned away | Profit per 1,000 applicants* |
+|---|---|---|---|
+| 70% | 1.88% | 80.1% | ₦25.6M |
+| 80% | 2.64% | 68.0% | ₦28.3M |
+| 90% | 3.53% | 52.1% | **₦30.3M** |
+| 95% | 4.62% | 33.8% | ₦30.1M |
+
+\*Profit uses stated assumptions, not data from the file: ₦200,000 average loan, 20% earned on loans that repay, 70% lost on loans that default. With those numbers profit peaks at about a 90% approval rate; beyond that each extra approval brings in more bad loans than the margin covers. A lender would rerun this with its own loan sizes, pricing and recovery rates.
+
 ---
 
 ## Data quality notes
@@ -79,7 +95,7 @@ Borrowers with **0 open credit lines default at 25.6%**, and 1–3 lines at 9.3%
 - Utilisation above 100% occurs in 3,321 rows. Some are genuine over-limit accounts and some are data errors (values in the thousands).
 
 ## What this analysis cannot say
-The dataset has no balances, loan amounts, revenue or dates. So it supports no dollar-impact estimates and no "months before default" timing claims. Any business case would need the lender's own exposure data.
+The dataset has no balances, loan amounts, revenue or dates. So it supports no dollar-impact estimates from the data itself (the profit figures in finding 6 rest on stated assumptions) and no "months before default" timing claims. Any business case would need the lender's own exposure data.
 
 ---
 
@@ -96,6 +112,7 @@ credit-risk-analysis/
 │   ├── 06_feature_engineering.sql
 │   └── 07_executive_dashboard.sql
 ├── analysis/verify_findings.py      # DuckDB port: reproduces every README number
+├── analysis/credit_policy.py        # approval cut-offs, bad rate, profit, swap-set vs the flag rule
 ├── results/insights.md
 ├── references/data_dictionary.md
 └── documentation/query_index.md
@@ -105,6 +122,7 @@ credit-risk-analysis/
 1. Download `cs-training.csv` from the [Kaggle competition page](https://www.kaggle.com/c/GiveMeSomeCredit/data).
 2. `pip install duckdb`
 3. `python analysis/verify_findings.py path/to/cs-training.csv`
+4. `python analysis/credit_policy.py path/to/cs-training.csv` (finding 6)
 
 To run the T-SQL version, import the CSV into SQL Server as table `[Credit Risk Analysis].dbo.[training$]` (the default name from the SQL Server Import Wizard) and run the files in `sql/` in order.
 

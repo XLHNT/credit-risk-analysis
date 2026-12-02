@@ -1,0 +1,26 @@
+
+## Data used
+borrowers | test_half | bad_rate_pct
+149731 | 74855 | 6.6
+
+## Ranking power on the test half (AUC)
+combined_score | flag_count
+0.844 | 0.705
+
+## Cut-off table on the test half (profit per 1,000 applicants: loan NGN 200,000, 20% margin on goods, 70% loss on bads)
+approval_rate_pct | actual_approval_pct | bad_rate_approved_pct | bads_declined_pct | profit_m_ngn_per_1000
+50 | 49.7 | 1.14 | 91.5 | 18.9
+55 | 54.6 | 1.24 | 89.7 | 20.6
+60 | 59.8 | 1.39 | 87.5 | 22.4
+65 | 64.8 | 1.6 | 84.4 | 24.1
+70 | 70.0 | 1.88 | 80.1 | 25.6
+75 | 75.3 | 2.34 | 73.5 | 26.9
+80 | 80.3 | 2.64 | 68.0 | 28.3
+85 | 85.2 | 3.07 | 60.6 | 29.4
+90 | 90.1 | 3.53 | 52.1 | 30.3
+95 | 95.1 | 4.62 | 33.8 | 30.1
+
+## Swap-set: the score vs the 3+ flag rule at the same approval rate (test half)
+approval_rate_pct | bad_rate_flag_rule_pct | bad_rate_score_pct | fewer_bads_approved_by_score | swapped_out | swapped_in
+94.8 | 5.33 | 4.55 | 555 | 2205 | 2242
+self-check passed
